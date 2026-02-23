@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRƯỜNG THPT CỬA TÙNG</title>
+
+<style>
+
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4efe4;
+}
+
+/* ===== HEADER ===== */
+header{
+    background:linear-gradient(135deg,#5a6f4c,#4b5e40);
+    color:white;
+    text-align:center;
+    padding:30px;
+    font-size:40px;
+    letter-spacing:2px;
+}
+
+/* ===== BANNER ===== */
+.banner-img img{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+}
+
+/* ===== MENU ===== */
+nav{
+    background:#e2d5b7;
+    text-align:center;
+    padding:15px;
+}
+
+nav span{
+    margin:0 25px;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:20px;
+    color:#556B2F;
+    position:relative;
+    transition:0.3s;
+}
+
+nav span:hover{
+    color:#2f3e1f;
+}
+
+nav span::after{
+    content:"";
+    width:0;
+    height:3px;
+    background:#556B2F;
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    transition:0.3s;
+}
+
+nav span:hover::after{
+    width:100%;
+}
+
+/* ===== CONTENT ===== */
+#content{
+    margin:50px auto;
+    width:85%;
+    padding:30px;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    animation:fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== SECTION CARD ===== */
+.section{
+    margin-bottom:40px;
+    padding:25px;
+    background:#f9f7f2;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.section h2{
+    color:#5a6f4c;
+    border-left:6px solid #5a6f4c;
+    padding-left:10px;
+    margin-bottom:15px;
+}
+
+.section img{
+    width:100%;
+    max-height:400px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-top:15px;
+}
+
+/* ===== CLUB GRID ===== */
+.club-grid{
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.club-card{
+    width:350px;
+    background:#d6c7a1;
+    border-radius:15px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:0.3s;
+    text-align:center;
+    font-weight:bold;
+}
+
+.club-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.club-card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.club-card p{
+    padding:15px;
+    font-size:20px;
+    color:#556B2F;
+}
+
+/* ===== IMAGES ===== */
+.images{
+    text-align:center;
+}
+
+.images img{
+    width:390px;
+    height:300px;
+    margin:20px;
+    border-radius:15px;
+    object-fit:cover;
+    transition:0.3s;
+}
+
+.images img:hover{
+    transform:scale(1.05);
+    box-shadow:0 8px 18px rgba(0,0,0,0.3);
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#5a6f4c;
+    color:white;
+    margin-top:50px;
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-around;
+    padding:30px;
+    flex-wrap:wrap;
+}
+
+.footer-col{
+    width:250px;
+}
+
+.footer-col h3{
+    margin-bottom:10px;
+    border-bottom:2px solid #e2d5b7;
+    padding-bottom:5px;
+}
+
+.footer-col p{
+    margin:8px 0;
+    cursor:pointer;
+}
+
+.footer-col p:hover{
+    color:#e2d5b7;
+}
+
+.copyright{
+    text-align:center;
+    background:#4b5e40;
+    padding:15px;
+    font-size:14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:768px){
+    #content{
+        width:95%;
+        margin:20px auto;
+    }
+
+    .club-card{
+        width:100%;
+    }
+
+    .images img{
+        width:90%;
+        height:auto;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+TRƯỜNG THPT CỬA TÙNG
+</header>
+
+<div class="banner-img">
+      <img src="anhct.jpg">
+</div>
+
+<nav>
+<span onclick="showInfo()">Thông tin</span>
+<span onclick="showIntro()">Giới thiệu</span>
+<span onclick="showClubs()">Câu lạc bộ</span>
+<span onclick="showGallery()">Hình ảnh hoạt động</span>
+</nav>
+
+<div id="content">
+<h2>Chào mừng!</h2>
+<p>Hãy chọn một mục trên thanh menu để xem nội dung.</p>
+</div>
+
+<script>
+
+let content = document.getElementById("content");
+
+function showInfo(){
+    content.innerHTML = `
+    <div class="section">
+        <h2>Thông tin chung</h2>
+        <ul>
+            <li>Tên trường: THPT Cửa Tùng</li>
+            <li>Địa chỉ: Vĩnh Quang, Vĩnh Linh, Quảng Trị</li>
+            <li>Quy mô: Hơn 1000 học sinh</li>
+        </ul>
+        <img src="thptct1.jpg">
+    </div>
+
+    <div class="section">
+        <h2>Chất lượng giáo dục</h2>
+        <ul>
+            <li>Tỷ lệ tốt nghiệp trên 98%</li>
+            <li>Nhiều giải học sinh giỏi cấp tỉnh</li>
+            <li>Môi trường học tập năng động</li>
+        </ul>
+        <img src="gd.jpg">
+    </div>
+    `;
+}
+
+function showIntro(){
+    content.innerHTML = `
+    <div class="section">
+        <h2>Giới thiệu</h2>
+        <p>
+        Trường THPT Cửa Tùng là môi trường giáo dục năng động,
+        nơi học sinh được phát triển toàn diện về kiến thức, kỹ năng
+        và nhân cách.
+        </p>
+    </div>
+    `;
+}
+function showIntro(){
+    content.innerHTML = `
+    <div class="section">
+        <h2>Giới thiệu</h2>
+        <p>
+        Video giới thiệu về Trường THPT Cửa Tùng.
+        </p>
+
+        <video controls width="100%" style="margin-top:15px; border-radius:10px;">
+            <source src="video/video.mp4" type="video/mp4">
+            
+        </video>
+    </div>
+    `;
+}
+function showClubs(){
+    content.innerHTML = `
+	<div class="section">
+        <h2>CÁC CÂU LẠC BỘ TRƯỜNG THPT CỬA TÙNG</h2>
+
+        <p>
+        Nhằm phát triển toàn diện cho học sinh, Trường THPT Cửa Tùng
+        thành lập nhiều câu lạc bộ học thuật và kỹ năng.
+        Đây là môi trường giúp học sinh rèn luyện năng lực,
+        khám phá sở thích và phát triển bản thân.
+        </p>
+
+        <ul>
+            <li>Tạo môi trường học tập năng động</li>
+            <li>Phát triển kỹ năng mềm</li>
+            <li>Nâng cao tinh thần trách nhiệm và làm việc nhóm</li>
+            <li>Gắn kết học sinh trong toàn trường</li>
+        </ul>
+    </div>
+    <h2 style="margin-bottom:20px;">Các câu lạc bộ</h2>
+    <div class="club-grid">
+        <div class="club-card" onclick="clubEnglish()">
+            <img src="ta.jpg">
+            <p>CLB Tiếng Anh</p>
+        </div>
+
+        <div class="club-card" onclick="clubLyLuan()">
+            <img src="llt.jpg">
+            <p>CLB Lý luận trẻ</p>
+        </div>
+
+        <div class="club-card" onclick="clubGenZ()">
+            <img src="genz.jpg">
+            <p>CLB GenZ</p>
+        </div>
+    </div>
+    `;
+}
+
+function clubEnglish(){
+    content.innerHTML = `
+    <div class="section">
+        <h2>CLB Tiếng Anh</h2>
+        <p>Rèn luyện kỹ năng nghe, nói, đọc, viết và tự tin giao tiếp.</p>
+        <div class="images">
+            <img src="images/ta1.jpg">
+            <img src="images/ta2.jpg">
+			<img src="images/ta3.jpg">
+			<img src="images/ta5.jpg">
+        </div>
+    </div>
+    `;
+}
+
+function clubLyLuan(){
+    content.innerHTML = `
+    <div class="section">
+        <h2>CLB Lý luận trẻ</h2>
+        <p>Phát triển tư duy phản biện và kỹ năng hoạt động Đoàn.</p>
+        <div class="images">
+            <img src="images/llttt.jpg">
+            <img src="images/liluantre.jpg">
+			<img src="images/llt.jpg">
+        </div>
+    </div>
+    `;
+}
+
+function clubGenZ(){
+    content.innerHTML = `
+    <div class="section">
+        <h2>CLB GenZ</h2>
+        <p>Câu lạc bộ sáng tạo, truyền thông và hoạt động phong trào.</p>
+        <div class="images">
+            <img src="images/genz1.jpg">
+            <img src="images/genz2.jpg">
+			<img src="images/genz.jpg">
+        </div>
+    </div>
+    `;
+}
+
+function showGallery(){
+    content.innerHTML = `
+    <div class="section">
+        <h2>Hình ảnh hoạt động</h2>
+        <div class="images">
+            <img src="images/vs.jpg">
+            <img src="images/stem.jpg">
+            <img src="images/hd.jpg">
+        </div>
+    </div>
+    `;
+}
+
+</script>
+
+<footer>
+    <div class="footer-container">
+
+        <div class="footer-col">
+            <h3>TRƯỜNG THPT CỬA TÙNG</h3>
+            <p>Địa chỉ: Cửa Tùng, Quảng Trị</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Liên kết nhanh</h3>
+            <p onclick="showInfo()">Thông tin</p>
+            <p onclick="showIntro()">Giới thiệu</p>
+            <p onclick="showClubs()">Câu lạc bộ</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+          Trường THPT Cửa Tùng
+    </div>
+</footer>
+
+</body>
+</html>
